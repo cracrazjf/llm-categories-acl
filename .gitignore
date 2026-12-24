@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# Large generated artifacts
+models/
+tokenizer/
+results/
+mem_analysis*/
+*.nc

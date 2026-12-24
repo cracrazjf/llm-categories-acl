@@ -1,0 +1,15 @@
+# Data preparation, scoring and plotting
+pandas
+numpy
+openpyxl
+matplotlib
+
+# Model evaluation (also needs PsychAI, see README)
+torch
+transformers
+datasets
+scipy
+
+# Bayesian mixed-effects models
+bambi
+arviz
