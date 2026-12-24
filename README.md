@@ -61,7 +61,9 @@ Things to know before running:
 
 - **Step 1** only rebuilds `plain_eval_data/`. `stimuli_with_categories.jsonl`
   is produced by `create_raw_data()`, which is commented out in `main()`;
-  uncomment it to regenerate that file from the workbook.
+  uncomment it to regenerate that file from the workbook. To build the chat
+  version, call `prepare_evaluation_data(eval_type="chat",
+  output_dir="./data/ACL/chat_eval_data")`.
 - **Steps 2 and 3** have model names, data paths and output paths set inside the
   script, and several of them point at the machine the experiments were run on
   (`/root/autodl-tmp/...`). Edit them for your setup. `evaluate.py` runs GPT-2

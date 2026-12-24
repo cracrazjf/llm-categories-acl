@@ -60,12 +60,12 @@ def prepare_evaluation_data(eval_type: str = "base",
 
                             target = " " + category
                             if eval_type == "base":
-                                input_text = prompt_template.format(W=probe_determiner, X=probe, Y=category_determiner).strip() + f"{target}."
+                                input_text = metaprompt + prompt_template.format(W=probe_determiner, X=probe, Y=category_determiner).strip() + f"{target}."
                             else:
                                 input_text = [
                                     {"role": "user", "content": metaprompt + prompt_template.format(W=probe_determiner, X=probe, Y=category_determiner).strip()},
                                     {"role": "assistant", "content": f"{target}."}
-                                    ],
+                                    ]
 
                             f.write(json.dumps({
                                 "relationship": "superordinate",
@@ -73,7 +73,7 @@ def prepare_evaluation_data(eval_type: str = "base",
                                 "condition": conditions[i],
                                 "meta_prompt_type": metaprompt_type,
                                 "prompt_type": prompt_type,
-                                "input_text": metaprompt + input_text,
+                                "input_text": input_text,
                                 "probe": " " + probe,
                                 "comparison": category,
                                 "target": target,
@@ -111,12 +111,12 @@ def prepare_evaluation_data(eval_type: str = "base",
 
                             target = " " + cohypo
                             if eval_type == "base":
-                                input_text = prompt_template.format(W=probe_determiner, X=probe, Y=cohyp_determiner).strip() + f"{target}."
+                                input_text = metaprompt + prompt_template.format(W=probe_determiner, X=probe, Y=cohyp_determiner).strip() + f"{target}."
                             else:
                                 input_text = [
                                     {"role": "user", "content": metaprompt + prompt_template.format(W=probe_determiner, X=probe, Y=cohyp_determiner).strip()},
                                     {"role": "assistant", "content": f"{target}."}
-                                    ],
+                                    ]
 
                             f.write(json.dumps({
                                 "relationship": "cohyponym",
@@ -124,7 +124,7 @@ def prepare_evaluation_data(eval_type: str = "base",
                                 "condition": conditions[i],
                                 "meta_prompt_type": metaprompt_type,
                                 "prompt_type": prompt_type,
-                                "input_text": metaprompt + input_text,
+                                "input_text": input_text,
                                 "probe": " " + probe,
                                 "comparison": cohypo,
                                 "target": target,
